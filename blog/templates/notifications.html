@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notifications</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+padding:30px;
+}
+
+.card{
+
+background:#1e293b;
+padding:20px;
+margin-top:20px;
+border-radius:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+🔔 Notifications
+</h1>
+
+{% for n in notifications %}
+
+<div class="card">
+
+<p>{{n.message}}</p>
+
+<small>
+{{n.created_at}}
+</small>
+
+</div>
+
+{% empty %}
+
+<p>No notifications</p>
+
+{% endfor %}
+
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<h1>Edit Post</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+name="title"
+value="{{post.title}}"
+>
+
+<br><br>
+
+<textarea name="content">
+{{post.content}}
+</textarea>
+
+<br><br>
+
+<select name="category">
+
+{% for category in categories %}
+
+<option value="{{category.id}}">
+
+{{category.name}}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<button>
+
+Update
+
+</button>
+
+</form>

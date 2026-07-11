@@ -1,0 +1,46 @@
+<h1>Create Post</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<input
+name="title"
+placeholder="Title"
+>
+
+<br><br>
+
+<textarea
+name="content"
+placeholder="Content"
+></textarea>
+
+<br><br>
+
+<select name="category">
+
+{% for category in categories %}
+
+<option value="{{category.id}}">
+{{category.name}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<input
+type="file"
+name="image"
+>
+
+<br><br>
+
+<button>
+Create Post
+</button>
+
+</form>
